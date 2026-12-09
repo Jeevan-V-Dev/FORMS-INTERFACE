@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application &amp; Registration Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Baskerville:wght@700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Top Classic Header Bar -->
+    <header class="site-header no-print">
+        <div class="container header-inner">
+            <div class="brand-block">
+                <span class="brand-code">REG-2026</span>
+                <div>
+                    <h1 class="brand-title">Online Application &amp; Registration</h1>
+                    <p class="brand-subtitle">Admissions &amp; Program Enrollment Desk</p>
+                </div>
+            </div>
+            <div class="header-meta">
+                <span class="meta-label">Session</span>
+                <span class="meta-value">2026&ndash;2027</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container page-main">
+        <!-- Application Form Workspace -->
+        <div id="form-view" class="workspace-grid">
+            <!-- Left Sidebar: Step Navigation & Live Draft Summary -->
+            <aside class="sidebar">
+                <div class="panel sidebar-panel">
+                    <h2 class="panel-title">Form Sections</h2>
+                    <ol class="step-list" id="step-nav">
+                        <li class="step-item is-active" data-step="1">
+                            <button type="button" class="step-trigger" data-step="1">
+                                <span class="step-num">01</span>
+                                <span class="step-info">
+                                    <strong>Personal Details</strong>
+                                    <small>Identity &amp; contact</small>
+                                </span>
+                            </button>
+                        </li>
+                        <li class="step-item" data-step="2">
+                            <button type="button" class="step-trigger" data-step="2">
+                                <span class="step-num">02</span>
+                                <span class="step-info">
+                                    <strong>Academic &amp; Course</strong>
+                                    <small>Program &amp; prior study</small>
+                                </span>
+                            </button>
+                        </li>
+                        <li class="step-item" data-step="3">
+                            <button type="button" class="step-trigger" data-step="3">
+                                <span class="step-num">03</span>
+                                <span class="step-info">
+                                    <strong>Address &amp; Confirm</strong>
+                                    <small>Location &amp; declaration</small>
+                                </span>
+                            </button>
+                        </li>
+                    </ol>
+
+                    <div class="progress-wrap">
+                        <div class="progress-meta">
+                            <span>Completion</span>
+                            <span id="progress-pct">33%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel draft-panel">
+                    <h2 class="panel-title">Draft Summary</h2>
+                    <dl class="draft-list">
+                        <div class="draft-row">
+                            <dt>Applicant</dt>
+                            <dd id="draft-name" class="is-empty">Not entered</dd>
+                        </div>
+                        <div class="draft-row">
+                            <dt>Email</dt>
+                            <dd id="draft-email" class="is-empty">Not entered</dd>
+                        </div>
+                        <div class="draft-row">
+                            <dt>Program</dt>
+                            <dd id="draft-program" class="is-empty">Not selected</dd>
+                        </div>
+                        <div class="draft-row">
+                            <dt>Study Mode</dt>
+                            <dd id="draft-mode" class="is-empty">Not selected</dd>
+                        </div>
+                    </dl>
+                    <p class="draft-note">Fields marked with <span class="req">*</span> are required before submitting.</p>
+                </div>
+            </aside>
+
+            <!-- Right Column: Structured Registration Form -->
+            <section class="panel form-panel" aria-label="Registration Form">
+                <div id="form-alert" class="alert-box is-hidden" role="alert"></div>
+
+                <form id="registration-form" action="process.php" method="POST" novalidate>
+                    <!-- SECTION 1 -->
+                    <fieldset class="form-step is-active" data-step="1">
+                        <div class="section-header">
+                            <span class="section-tag">Section 1 of 3</span>
+                            <legend>Personal Details</legend>
+                            <p>Enter your legal name and contact information for correspondence.</p>
+                        </div>
+
+                        <div class="fields-grid">
+                            <div class="field span-2">
+                                <label for="full_name">Full Legal Name <span class="req">*</span></label>
+                                <input type="text" id="full_name" name="full_name" placeholder="First Middle Last" required autocomplete="name">
+                                <span class="error-msg" id="err-full_name"></span>
+                            </div>
+
+                            <div class="field">
+                                <label for="email">Email Address <span class="req">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="name@domain.com" required autocomplete="email">
+                                <span class="error-msg" id="err-email"></span>
+                            </div>
+
+                            <div class="field">
+                                <label for="phone">Phone Number <span class="req">*</span></label>
+                                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required autocomplete="tel">
+                                <span class="error-msg" id="err-phone"></span>
+                            </div>
+
+                            <div class="field">
+                                <label for="dob">Date of Birth <span class="req">*</span></label>
+                                <input type="date" id="dob" name="dob" required>
+                                <span class="error-msg" id="err-dob"></span>
+                            </div>
+
+                            <div class="field">
+                                <label for="nationality">Nationality <span class="req">*</span></label>
+                                <input type="text" id="nationality" name="nationality" placeholder="e.g. Indian" required>
+                                <span class="error-msg" id="err-nationality"></span>
+                            </div>
+
+                            <div class="field span-2">
+                                <span class="field-label">Gender <span class="req">*</span></span>
+                                <div class="inline-options" role="radiogroup" aria-label="Gender">
+                                    <label class="radio-option">
+                                        <input type="radio" name="gender" value="Male" required>
+                                        <span>Male</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="gender" value="Female">
+                                        <span>Female</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="gender" value="Non-Binary">
+                                        <span>Non-Binary</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="gender" value="Prefer not to say">
+                                        <span>Prefer not to say</span>
+                                    </label>
+                                </div>
+                                <span class="error-msg" id="err-gender"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-footer">
+                            <span class="footer-hint">Step 1 &mdash; Personal Details</span>
+                            <button type="button" class="btn btn-primary btn-next" data-next="2">
+                                Next: Academic &amp; Course &rarr;
+                            </button>
+                        </div>
+                    </fieldset>
+
+                    <!-- SECTION 2 -->
+                    <fieldset class="form-step" data-step="2">
+                        <div class="section-header">
+                            <span class="section-tag">Section 2 of 3</span>
+                            <legend>Academic &amp; Course Details</legend>
+                            <p>Specify your desired program along with your most recent academic record.</p>
+                        </div>
+
+                        <div class="fields-grid">
+                            <div class="field span-2">
+                                <label for="program">Program / Course <span class="req">*</span></label>
+                                <select id="program" name="program" required>
+                                    <option value="">Select a program...</option>
+                                    <option value="B.Tech in Computer Science & Engineering">B.Tech in Computer Science &amp; Engineering</option>
+                                    <option value="M.Tech in Artificial Intelligence & Data Science">M.Tech in Artificial Intelligence &amp; Data Science</option>
+                                    <option value="B.Sc in Information Technology">B.Sc in Information Technology</option>
+                                    <option value="MBA in Technology Management">MBA in Technology Management</option>
+                                    <option value="Postgraduate Diploma in Web Engineering">Postgraduate Diploma in Web Engineering</option>
+                                </select>
+                                <span class="error-msg" id="err-program"></span>
+                            </div>
+
+                            <div class="field span-2">
+                                <span class="field-label">Study Mode <span class="req">*</span></span>
+                                <div class="inline-options" role="radiogroup" aria-label="Study Mode">
+                                    <label class="radio-option">
+                                        <input type="radio" name="study_mode" value="Full-Time On-Campus" required>
+                                        <span>Full-Time On-Campus</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="study_mode" value="Hybrid Executive">
+                                        <span>Hybrid Executive</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="study_mode" value="Online Cohort">
+                                        <span>Online Cohort</span>
+                                    </label>
+                                </div>
+                                <span class="error-msg" id="err-study_mode"></span>
+                            </div>
+
+                            <div class="field">
+                                <label for="qualification">Highest Qualification <span class="req">*</span></label>
+                                <select id="qualification" name="qualification" required>
+                                    <option value="">Select qualification...</option>
+                                    <option value="High School / 12th Grade">High School / 12th Grade</option>
+                                    <option value="Diploma / Associate Degree">Diploma / Associate Degree</option>
+                                    <option value="Bachelor's Degree">Bachelor's Degree</option>
+                                    <option value="Master's Degree">Master's Degree</option>
+                                </select>
+                                <span class="error-msg" id="err-qualification"></span>
+                            </div>
+
+                            <div class="field">
+                                <label for="grad_year">Passing Year <span class="req">*</span></label>
+                                <input type="number" id="grad_year" name="grad_year" min="1980" max="2030" placeholder="e.g. 2025" required>
+                                <span class="error-msg" id="err-grad_year"></span>
+                            </div>
+
+                            <div class="field">
+                                <label for="institution">Institution / University <span class="req">*</span></label>
+                                <input type="text" id="institution" name="institution" placeholder="Name of school or college" required>
+                                <span class="error-msg" id="err-institution"></span>
+                            </div>
+
+                            <div class="field">
+                                <label for="score">Percentage / CGPA <span class="req">*</span></label>
+                                <input type="text" id="score" name="score" placeholder="e.g. 85% or 8.7 CGPA" required>
+                                <span class="error-msg" id="err-score"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-footer">
+                            <button type="button" class="btn btn-outline btn-prev" data-prev="1">
+                                &larr; Previous
+                            </button>
+                            <button type="button" class="btn btn-primary btn-next" data-next="3">
+                                Next: Address &amp; Confirm &rarr;
+                            </button>
+                        </div>
+                    </fieldset>
+
+                    <!-- SECTION 3 -->
+                    <fieldset class="form-step" data-step="3">
+                        <div class="section-header">
+                            <span class="section-tag">Section 3 of 3</span>
+                            <legend>Address, Interests &amp; Declaration</legend>
+                            <p>Provide your mailing address and confirm the details below before submitting.</p>
+                        </div>
+
+                        <div class="fields-grid">
+                            <div class="field span-2">
+                                <label for="address">Street Address <span class="req">*</span></label>
+                                <input type="text" id="address" name="address" placeholder="House / Flat No., Street, Area" required autocomplete="street-address">
+                                <span class="error-msg" id="err-address"></span>
+                            </div>
+
+                            <div class="field">
+                                <label for="city">City <span class="req">*</span></label>
+                                <input type="text" id="city" name="city" placeholder="City" required autocomplete="address-level2">
+                                <span class="error-msg" id="err-city"></span>
+                            </div>
+
+                            <div class="field">
+                                <label for="state">State / Province <span class="req">*</span></label>
+                                <input type="text" id="state" name="state" placeholder="State or province" required autocomplete="address-level1">
+                                <span class="error-msg" id="err-state"></span>
+                            </div>
+
+                            <div class="field">
+                                <label for="postal_code">Postal / ZIP Code <span class="req">*</span></label>
+                                <input type="text" id="postal_code" name="postal_code" placeholder="e.g. 560001" required autocomplete="postal-code">
+                                <span class="error-msg" id="err-postal_code"></span>
+                            </div>
+
+                            <div class="field span-2">
+                                <span class="field-label">Technical Interests / Skills <span class="opt">(Optional)</span></span>
+                                <div class="checkbox-grid">
+                                    <label class="check-option">
+                                        <input type="checkbox" name="skills[]" value="Web Development">
+                                        <span>Web Development</span>
+                                    </label>
+                                    <label class="check-option">
+                                        <input type="checkbox" name="skills[]" value="AI & Machine Learning">
+                                        <span>AI &amp; Machine Learning</span>
+                                    </label>
+                                    <label class="check-option">
+                                        <input type="checkbox" name="skills[]" value="Cloud Computing">
+                                        <span>Cloud Computing</span>
+                                    </label>
+                                    <label class="check-option">
+                                        <input type="checkbox" name="skills[]" value="Cybersecurity">
+                                        <span>Cybersecurity</span>
+                                    </label>
+                                    <label class="check-option">
+                                        <input type="checkbox" name="skills[]" value="UI/UX Design">
+                                        <span>UI/UX Design</span>
+                                    </label>
+                                    <label class="check-option">
+                                        <input type="checkbox" name="skills[]" value="Data Analytics">
+                                        <span>Data Analytics</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="field span-2">
+                                <div class="label-row">
+                                    <label for="bio">Statement of Purpose <span class="opt">(Optional)</span></label>
+                                    <span class="char-meta"><span id="bio-count">0</span> / 500</span>
+                                </div>
+                                <textarea id="bio" name="bio" rows="3" maxlength="500" placeholder="Short note on your background or academic goals..."></textarea>
+                            </div>
+
+                            <div class="field span-2">
+                                <label class="declaration-check">
+                                    <input type="checkbox" id="declaration" name="declaration" value="1" required>
+                                    <span>I confirm that the details entered in this application are accurate and complete to the best of my knowledge.</span>
+                                </label>
+                                <span class="error-msg" id="err-declaration"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-footer">
+                            <button type="button" class="btn btn-outline btn-prev" data-prev="2">
+                                &larr; Previous
+                            </button>
+                            <button type="submit" id="submit-btn" class="btn btn-submit">
+                                <span class="btn-text">Submit Application</span>
+                                <span class="btn-loader" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </fieldset>
+                </form>
+            </section>
+        </div>
+
+        <!-- Formatted Registration Confirmation Receipt (Shown after PHP success) -->
+        <section id="result-view" class="panel receipt-panel is-hidden" aria-live="polite" aria-label="Submitted Application Receipt">
+            <div class="receipt-topbar">
+                <div>
+                    <span id="res-status-text" class="receipt-status">Status: Submitted &amp; Recorded</span>
+                    <h2>Registration Confirmation Slip</h2>
+                </div>
+                <div class="receipt-ref-box">
+                    <span class="receipt-ref-label">Reference No.</span>
+                    <strong id="res-ref-id" class="mono-code">REG-2026-000000</strong>
+                </div>
+            </div>
+
+            <div class="receipt-meta-strip">
+                <div><span>Applicant:</span> <strong id="res-full-name">—</strong></div>
+                <div><span>Submitted On:</span> <strong id="res-timestamp">—</strong></div>
+            </div>
+
+            <div id="preview-notice" class="preview-notice is-hidden no-print">
+                <strong>Offline / Static Preview Mode:</strong> No PHP server was detected, so this confirmation slip was formatted locally in your browser. Run on a PHP server (e.g., <code>php -S localhost:8000</code> or XAMPP) to process submissions through <code>process.php</code>.
+            </div>
+
+            <div class="receipt-body">
+                <h3 class="table-heading">1. Personal Information</h3>
+                <table class="data-table">
+                    <tbody>
+                        <tr>
+                            <th>Full Legal Name</th>
+                            <td id="out-full_name">—</td>
+                            <th>Email Address</th>
+                            <td id="out-email">—</td>
+                        </tr>
+                        <tr>
+                            <th>Phone Number</th>
+                            <td id="out-phone">—</td>
+                            <th>Date of Birth</th>
+                            <td id="out-dob">—</td>
+                        </tr>
+                        <tr>
+                            <th>Gender</th>
+                            <td id="out-gender">—</td>
+                            <th>Nationality</th>
+                            <td id="out-nationality">—</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="table-heading">2. Academic &amp; Program Details</h3>
+                <table class="data-table">
+                    <tbody>
+                        <tr>
+                            <th>Selected Program</th>
+                            <td id="out-program">—</td>
+                            <th>Study Mode</th>
+                            <td id="out-study_mode">—</td>
+                        </tr>
+                        <tr>
+                            <th>Highest Qualification</th>
+                            <td id="out-qualification">—</td>
+                            <th>Passing Year</th>
+                            <td id="out-grad_year">—</td>
+                        </tr>
+                        <tr>
+                            <th>Institution / University</th>
+                            <td id="out-institution">—</td>
+                            <th>Percentage / CGPA</th>
+                            <td id="out-score">—</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="table-heading">3. Correspondence &amp; Additional Details</h3>
+                <table class="data-table">
+                    <tbody>
+                        <tr>
+                            <th>Mailing Address</th>
+                            <td colspan="3" id="out-full-address">—</td>
+                        </tr>
+                        <tr>
+                            <th>Interests / Skills</th>
+                            <td colspan="3" id="out-skills"></td>
+                        </tr>
+                        <tr>
+                            <th>Statement of Purpose</th>
+                            <td colspan="3" id="out-bio" class="bio-cell">—</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="receipt-actions no-print">
+                <button type="button" id="print-btn" class="btn btn-primary">Print Confirmation Slip</button>
+                <button type="button" id="reset-btn" class="btn btn-outline">Submit New Application</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer no-print">
+        <div class="container">
+            <p>Online Application &amp; Registration Portal &middot; HTML, CSS, JS, jQuery &amp; PHP</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
